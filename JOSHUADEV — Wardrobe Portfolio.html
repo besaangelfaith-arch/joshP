@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JOSHUADEV — Wardrobe Portfolio</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#05070d;--pan:#0a111f;--line:#1b2b48;--cy:#22e4ff;--vi:#8b5cf6;--tx:#e6f1ff;--mut:#7f93b5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.28;-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);pointer-events:none}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(34,228,255,.16),transparent 65%);transform:translate(-50%,-50%);pointer-events:none;left:50%;top:30%;transition:left .25s,top .25s}
+.mono{font-family:ui-monospace,Consolas,monospace}
+header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:0 auto;padding:18px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:15px}
+.logo b{color:var(--cy)}
+.btn{background:transparent;color:var(--cy);border:1px solid var(--cy);padding:9px 16px;border-radius:8px;font:600 13px ui-monospace,Consolas,monospace;letter-spacing:.08em;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--cy);color:#001018;box-shadow:0 0 22px rgba(34,228,255,.5)}
+.btn.sec{color:var(--mut);border-color:var(--line)}
+.btn.sec:hover{background:var(--line);color:var(--tx);box-shadow:none}
+.hero{position:relative;max-width:1100px;margin:0 auto;padding:30px 20px 10px}
+.hero small{color:var(--cy);letter-spacing:.3em;font-size:12px}
+.hero h1{font-size:clamp(34px,7vw,68px);line-height:1.02;margin:10px 0 12px;font-weight:700;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:560px;margin:0}
+.stats{display:flex;gap:26px;margin-top:20px;color:var(--mut);font-size:12px;letter-spacing:.12em}
+.stats b{display:block;font-size:26px;color:var(--tx);letter-spacing:0}
+.chips{position:relative;max-width:1100px;margin:22px auto 12px;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--pan);color:var(--mut);padding:6px 13px;border-radius:99px;font-size:12px;cursor:pointer;transition:.2s}
+.chip:hover,.chip.on{border-color:var(--cy);color:var(--cy);box-shadow:0 0 14px rgba(34,228,255,.25)}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.closet{position:relative;height:590px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0b1424,#060a13);box-shadow:0 0 60px rgba(34,228,255,.08),inset 0 0 80px rgba(0,0,0,.6)}
+.closet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(34,228,255,.05) 119px 120px)}
+.top{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--cy),var(--vi));box-shadow:0 0 24px var(--cy);z-index:3}
+.floor{position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(180deg,#0e1a30,#070d1a);border-top:1px solid var(--cy);box-shadow:0 -6px 30px rgba(34,228,255,.25);z-index:3}
+.scroller{position:absolute;inset:0 0 22px 0;overflow-x:auto;overflow-y:hidden;padding:0 30px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.scroller.drag{cursor:grabbing}
+.rail{position:relative;display:flex;gap:26px;min-width:max-content;height:100%;padding-top:10px}
+.rail::before{content:"";position:absolute;left:-30px;right:-30px;top:34px;height:6px;border-radius:3px;background:linear-gradient(180deg,#9fb4d6,#3a4b6b);box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.hang{position:relative;flex:none;width:236px;transform-origin:50% 36px;animation:sway 5s ease-in-out infinite alternate;animation-delay:var(--d)}
+.hang:hover{animation-play-state:paused;transform:rotate(0) translateY(6px) scale(1.03);transition:.25s;z-index:2}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.hook{width:2px;height:30px;margin:24px auto 0;background:#9fb4d6;position:relative}
+.hanger{display:block;margin:-2px auto 0;width:150px;height:34px}
+.cloth{margin-top:-8px;padding:14px;color:var(--tx);clip-path:polygon(0 11%,32% 0,68% 0,100% 11%,100% 100%,0 100%);background:linear-gradient(160deg,hsl(var(--h) 80% 20%),#0a111f 70%);position:relative;filter:drop-shadow(0 0 1px var(--cy))}
+.cloth::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;transition:background-position .7s}
+.hang:hover .cloth::before{background-position:-20% 0}
+.shot{height:112px;margin-top:26px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h) 90% 45%),hsl(calc(var(--h) + 60) 90% 30%));display:grid;place-items:center;font-size:34px;font-weight:700;letter-spacing:.1em;position:relative;border:1px solid rgba(255,255,255,.12)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cloth h3{margin:12px 0 4px;font-size:17px}
+.cloth p{margin:0;color:var(--mut);font-size:13px;line-height:1.45;height:57px;overflow:hidden}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0;min-height:22px}
+.tags span{font-size:10px;border:1px solid hsl(var(--h) 80% 55%);color:hsl(var(--h) 90% 75%);padding:2px 7px;border-radius:99px}
+.acts{display:flex;gap:6px;align-items:center}
+.acts a,.acts button{font:600 11px ui-monospace,Consolas,monospace;color:var(--cy);border:1px solid var(--line);background:rgba(0,0,0,.35);padding:6px 10px;border-radius:6px;text-decoration:none;cursor:pointer;transition:.2s}
+.acts a:hover,.acts button:hover{border-color:var(--cy);box-shadow:0 0 12px rgba(34,228,255,.35)}
+.acts .del{margin-left:auto;color:#ff6b8a}
+.empty{margin:auto;color:var(--mut);align-self:center;padding:0 40px}
+.door{position:absolute;top:0;bottom:0;width:50%;z-index:5;background:linear-gradient(180deg,#101c33,#08101f);transition:transform 1.3s cubic-bezier(.77,0,.18,1);display:flex;align-items:center;overflow:hidden;cursor:pointer}
+.door.l{left:0;border-right:2px solid var(--cy);justify-content:flex-end;padding-right:22px}
+.door.r{right:0;border-left:2px solid var(--cy);justify-content:flex-start;padding-left:22px}
+.door::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:8px}
+.door::after{content:"";position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(180deg,transparent,rgba(34,228,255,.18),transparent);animation:scan 3.4s linear infinite}
+@keyframes scan{to{top:100%}}
+.door span{font-size:clamp(20px,5vw,50px);font-weight:700;letter-spacing:.14em;color:var(--tx);text-shadow:0 0 18px var(--cy);position:relative;z-index:1}
+.door.r span{color:var(--cy)}
+.closet.open .door.l{transform:translateX(-101%)}
+.closet.open .door.r{transform:translateX(101%)}
+.tap{position:absolute;left:0;right:0;bottom:30px;text-align:center;z-index:6;color:var(--cy);font-size:12px;letter-spacing:.3em;pointer-events:none;animation:blink 1.6s infinite;transition:opacity .4s}
+.closet.open .tap{opacity:0}
+@keyframes blink{50%{opacity:.25}}
+.hint{margin-top:10px;color:var(--mut);font-size:12px;text-align:center;letter-spacing:.1em}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(2,4,9,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.show{display:flex}
+.modal{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--pan);border:1px solid var(--cy);border-radius:14px;padding:22px;box-shadow:0 0 50px rgba(34,228,255,.25)}
+.modal h2{margin:0 0 14px;font-size:18px;letter-spacing:.12em}
+.modal label{display:block;font-size:11px;color:var(--mut);letter-spacing:.12em;margin:12px 0 5px}
+.modal input,.modal textarea{width:100%;background:#050a14;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px;font:14px "Segoe UI",system-ui,sans-serif;outline:none}
+.modal input:focus,.modal textarea:focus{border-color:var(--cy);box-shadow:0 0 12px rgba(34,228,255,.3)}
+.modal textarea{resize:vertical;min-height:70px}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.err{color:#ff6b8a;font-size:12px;margin-top:8px;min-height:14px}
+footer{position:relative;text-align:center;color:var(--mut);font-size:12px;padding:10px 20px 30px;letter-spacing:.12em}
+@media(prefers-reduced-motion:reduce){.hang,.door::after,.tap{animation:none}}
+</style></head>
+<body>
+<div id="glow"></div>
+<header>
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#22e4ff" stroke-width="1.8"><path d="M15 2l11 6.5v13L15 28 4 21.5v-13z"/><path d="M11 10v7a3 3 0 006 0v-1" stroke="#8b5cf6"/></svg><span>JOSHUA<b>DEV</b></span></div>
+  <div style="display:flex;gap:8px"><button class="btn sec" id="tgl">OPEN / CLOSE</button><button class="btn" id="add">+ ADD REPO</button></div>
+</header>
+<section class="hero">
+  <small class="mono">// SMART WARDROBE v1.0</small>
+  <h1>Open the wardrobe.<br><span>Wear my projects.</span></h1>
+  <p>Every repository is a piece on the rail. Drag the rail, hover a piece, filter by drawer, and add your own — no database needed.</p>
+  <div class="stats mono"><div><b id="sN">0</b>PIECES</div><div><b id="sT">0</b>DRAWERS</div></div>
+</section>
+<div class="chips" id="chips"></div>
+<div class="wrap">
+  <div class="closet" id="closet">
+    <div class="top"></div>
+    <div class="scroller" id="sc"><div class="rail" id="rail"></div></div>
+    <div class="floor"></div>
+    <div class="door l"><span>JOSHUA</span></div>
+    <div class="door r"><span>DEV</span></div>
+    <div class="tap mono">▸ TAP DOORS TO OPEN ◂</div>
+  </div>
+  <div class="hint mono">DRAG OR SCROLL THE RAIL →</div>
+</div>
+<footer class="mono">© JOSHUADEV · BUILT TO BE WORN</footer>
+
+<div class="ov" id="ov"><div class="modal">
+  <h2 class="mono">NEW PIECE</h2>
+  <label>REPO NAME *</label><input id="fN" maxlength="40" placeholder="my-awesome-project">
+  <label>DESCRIPTION</label><textarea id="fD" maxlength="160" placeholder="What does it do?"></textarea>
+  <label>REPOSITORY URL (GitHub etc.)</label><input id="fR" placeholder="https://github.com/you/repo">
+  <label>LIVE URL (Vercel etc.)</label><input id="fL" placeholder="https://yourapp.vercel.app">
+  <label>TAGS (comma separated)</label><input id="fT" placeholder="React, Vercel, Supabase">
+  <label>SCREENSHOT IMAGE URL (optional)</label><input id="fI" placeholder="https://.../screenshot.png">
+  <div class="err" id="err"></div>
+  <div class="row"><button class="btn sec" id="cx">CANCEL</button><button class="btn" id="sv">HANG IT UP</button></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),KEY='joshuadev.repos.v1';
+const seed=[
+ {name:'MOTORKICKS',desc:'Motorcycle shop POS and inventory with dashboard, customer view and admin view.',repo:'',live:'',tags:['Web App','POS'],img:''},
+ {name:'Face Attendance',desc:'Face recognition attendance for events, roles and departments.',repo:'',live:'',tags:['PHP','MySQL'],img:''},
+ {name:'Face Detector',desc:'Face recognition web app with watchlist alarm and face zoom/scan.',repo:'',live:'',tags:['Vercel','Supabase'],img:''}
+];
+function load(){try{const r=localStorage.getItem(KEY);if(r){const a=JSON.parse(r);if(Array.isArray(a))return a}}catch(e){}return seed.slice()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(repos))}catch(e){}}
+let repos=load(),filter='All';
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
+function safe(u){return /^https?:\/\//i.test(u||'')}
+function link(t,u){const a=el('a',null,t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
+function hangerSVG(){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','hanger');s.setAttribute('viewBox','0 0 150 34');s.innerHTML='<path d="M75 2c-6 0-6 8 0 8M75 10L4 31h142z" fill="none" stroke="#9fb4d6" stroke-width="2.5" stroke-linejoin="round"/>';return s}
+function render(){
+  const tags=['All',...new Set(repos.flatMap(r=>r.tags))];
+  if(!tags.includes(filter))filter='All';
+  const ch=$('#chips');ch.replaceChildren();
+  tags.forEach(t=>{const c=el('button','chip'+(t===filter?' on':''),t);c.onclick=()=>{filter=t;render()};ch.append(c)});
+  const rail=$('#rail');rail.replaceChildren();
+  const list=repos.filter(r=>filter==='All'||r.tags.includes(filter));
+  list.forEach((r,i)=>{
+    const h=el('div','hang');h.style.setProperty('--d',(-i*0.9)+'s');h.style.setProperty('--h',hue(r.name));
+    h.append(el('div','hook'),hangerSVG());
+    const c=el('div','cloth'),shot=el('div','shot',r.name.slice(0,2).toUpperCase());
+    if(safe(r.img)){const im=new Image();im.alt=r.name+' screenshot';im.src=r.img;im.onerror=()=>im.remove();shot.append(im)}
+    const tg=el('div','tags');r.tags.forEach(t=>tg.append(el('span',null,t)));
+    const a=el('div','acts');
+    if(safe(r.repo))a.append(link('REPO ↗',r.repo));
+    if(safe(r.live))a.append(link('LIVE ↗',r.live));
+    const d=el('button','del','✕');let t;
+    d.onclick=()=>{if(d.textContent==='✕'){d.textContent='SURE?';t=setTimeout(()=>d.textContent='✕',2000)}else{clearTimeout(t);repos.splice(repos.indexOf(r),1);save();render()}};
+    a.append(d);
+    c.append(shot,el('h3',null,r.name),el('p',null,r.desc||'No description yet.'),tg,a);
+    h.append(c);rail.append(h);
+  });
+  if(!list.length)rail.append(el('div','empty','The rail is empty. Hit “+ ADD REPO” to hang your first piece.'));
+  $('#sN').textContent=repos.length;$('#sT').textContent=tags.length-1;
+}
+render();
+const closet=$('#closet');
+closet.querySelectorAll('.door').forEach(d=>d.onclick=()=>closet.classList.toggle('open'));
+$('#tgl').onclick=()=>closet.classList.toggle('open');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){setTimeout(()=>closet.classList.add('open'),500);o.disconnect()}},{threshold:.6}).observe(closet);
+const sc=$('#sc');let dn=false,sx=0,sl=0;
+sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('a,button'))return;dn=true;sx=e.clientX;sl=sc.scrollLeft;sc.classList.add('drag')});
+addEventListener('pointermove',e=>{if(dn)sc.scrollLeft=sl-(e.clientX-sx);const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+addEventListener('pointerup',()=>{dn=false;sc.classList.remove('drag')});
+sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&sc.scrollWidth>sc.clientWidth){const max=sc.scrollWidth-sc.clientWidth,n=sc.scrollLeft+e.deltaY;if(n>0&&n<max){e.preventDefault();sc.scrollLeft=n}}},{passive:false});
+const ov=$('#ov'),ids=['fN','fD','fR','fL','fT','fI'];
+const close=()=>ov.classList.remove('show');
+$('#add').onclick=()=>{ids.forEach(i=>$('#'+i).value='');$('#err').textContent='';ov.classList.add('show');$('#fN').focus()};
+$('#cx').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#sv').onclick=()=>{
+  const v=i=>$('#'+i).value.trim(),name=v('fN');
+  if(!name){$('#err').textContent='Give your repo a name.';return}
+  const urls=[v('fR'),v('fL'),v('fI')].filter(Boolean);
+  if(urls.some(u=>!safe(u))){$('#err').textContent='URLs must start with http:// or https://';return}
+  repos.unshift({name,desc:v('fD'),repo:v('fR'),live:v('fL'),img:v('fI'),tags:v('fT').split(',').map(s=>s.trim()).filter(Boolean).slice(0,4)});
+  save();filter='All';render();close();closet.classList.add('open');sc.scrollTo({left:0,behavior:'smooth'});
+};
+</script>
+</body></html>
